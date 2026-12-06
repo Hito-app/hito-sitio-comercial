@@ -872,6 +872,10 @@ figcaption {
   color:var(--blue);
 }
 
+.closing .founder-note .kicker {
+  justify-content:flex-start;
+}
+
 .founder-signature {
   display:grid;
   justify-items:start;
