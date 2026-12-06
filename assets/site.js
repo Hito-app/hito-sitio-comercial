@@ -38,33 +38,20 @@
   });
 })();
 
-const stageLabels = ['Tu bici ingresó al taller.', 'Tu bici está en reparación.', 'Tu bici está lista para retirar.'];
-const stageNotice = document.getElementById('stage-notice');
-const stageButtons = document.querySelectorAll('[data-stage]');
-for (const button of stageButtons) {
-  button.addEventListener('click', () => {
-    for (const item of stageButtons) item.setAttribute('aria-pressed', String(item === button));
-    stageNotice.textContent = stageLabels[Number(button.dataset.stage)];
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelector('.signal-notice').animate(
-        [{transform:'translateY(6px)', opacity:0.6}, {transform:'none', opacity:1}],
-        {duration:300}
-      );
-    }
-  });
-}
-
 const bundle = document.getElementById('include-ai');
 const pesos = new Intl.NumberFormat('es-AR', {useGrouping:true});
 const planCards = Array.from(document.querySelectorAll('.plans article'), card => ({
   price: card.querySelector('[data-monthly]'),
+  annual: card.querySelector('.annual'),
   link: card.querySelector('.quote-link'),
   baseUrl: card.querySelector('.quote-link').href
 }));
 function updateBundle() {
-  for (const {price, link, baseUrl} of planCards) {
+  for (const {price, annual, link, baseUrl} of planCards) {
     const total = Number(price.dataset.monthly) + (bundle.checked ? 25000 : 0);
     price.textContent = '$' + pesos.format(total);
+    const annualLabel = bundle.checked ? 'Licencia anual con HITO AI' : 'Licencia anual';
+    annual.textContent = annualLabel + ' · $' + pesos.format(total * 11) + ' ARS por año';
     const url = new URL(baseUrl);
     if (bundle.checked) url.searchParams.set('text', url.searchParams.get('text') + ' Incluí el adicional HITO AI para WhatsApp.');
     link.href = url.href;
@@ -97,5 +84,5 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       }
     }
   });
-  for (const item of document.querySelectorAll('.signal, .eco-evidence, .ai-proof, .audience article, .plans article')) observer.observe(item);
+  for (const item of document.querySelectorAll('.repair-note, .shared-views, .ai-proof, .audience article, .plans article')) observer.observe(item);
 }
