@@ -38,25 +38,42 @@
   });
 })();
 
-if ('IntersectionObserver' in window) {
-  const reveal = new IntersectionObserver((entries, observer) => {
+const comparisonButtons = document.querySelectorAll('[data-mode]');
+function selectMode(mode) {
+  for (const button of comparisonButtons) {
+    const selected = button.dataset.mode === mode;
+    button.setAttribute('aria-pressed', String(selected));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+for (const button of comparisonButtons) {
+  button.addEventListener('click', () => selectMode(button.dataset.mode));
+}
+selectMode('sin');
+
+const calculator = document.querySelector('.calc');
+const formatter = new Intl.NumberFormat('es-AR', {maximumFractionDigits: 1});
+function updateEstimate() {
+  const [queries, minutes, percent] = Array.from(calculator.querySelectorAll('input'), input => {
+    document.getElementById(input.id + '-valor').value = input.value;
+    return Number(input.value);
+  });
+  const hours = queries * minutes * 26 / 60;
+  document.getElementById('total').textContent = formatter.format(hours) + ' h';
+  document.getElementById('saved').textContent = formatter.format(hours * percent / 100) + ' h';
+}
+calculator.addEventListener('input', updateEstimate);
+updateEstimate();
+document.body.classList.add('enhanced');
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('entered');
-      observer.unobserve(entry.target);
+      if (entry.isIntersecting) {
+        entry.target.animate([{transform:'translateY(12px)', opacity:.8}, {transform:'none', opacity:1}], {duration:420, easing:'ease-out'});
+        observer.unobserve(entry.target);
+      }
     }
-  }, {threshold: .12});
-  document.querySelectorAll('[data-reveal]').forEach(element => reveal.observe(element));
-
-  const journeyLinks = Array.from(document.querySelectorAll('.journey-nav a'));
-  const journey = new IntersectionObserver(entries => {
-    const active = entries.find(entry => entry.isIntersecting)?.target;
-    if (!active) return;
-
-    for (const link of journeyLinks) {
-      if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'step');
-      else link.removeAttribute('aria-current');
-    }
-  }, {rootMargin: '-23% 0px -60% 0px'});
-  journeyLinks.forEach(link => journey.observe(document.querySelector(link.hash)));
+  });
+  for (const item of document.querySelectorAll('.ticket, .orbit, .statement, .chat, .audience article, .plans article')) observer.observe(item);
 }
