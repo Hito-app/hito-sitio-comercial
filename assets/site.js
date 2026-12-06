@@ -38,29 +38,51 @@
   });
 })();
 
-const comparisonButtons = document.querySelectorAll('[data-mode]');
-function selectMode(mode) {
-  for (const button of comparisonButtons) {
-    const selected = button.dataset.mode === mode;
-    button.setAttribute('aria-pressed', String(selected));
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+const stageLabels = ['Tu bici ingresó al taller.', 'Tu bici está en reparación.', 'Tu bici está lista para retirar.'];
+const stageNotice = document.getElementById('stage-notice');
+const stageButtons = document.querySelectorAll('[data-stage]');
+for (const button of stageButtons) {
+  button.addEventListener('click', () => {
+    for (const item of stageButtons) item.setAttribute('aria-pressed', String(item === button));
+    stageNotice.textContent = stageLabels[Number(button.dataset.stage)];
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelector('.signal-notice').animate(
+        [{transform:'translateY(6px)', opacity:0.6}, {transform:'none', opacity:1}],
+        {duration:300}
+      );
+    }
+  });
+}
+
+const bundle = document.getElementById('include-ai');
+const pesos = new Intl.NumberFormat('es-AR', {useGrouping:true});
+const planCards = Array.from(document.querySelectorAll('.plans article'), card => ({
+  price: card.querySelector('[data-monthly]'),
+  link: card.querySelector('.quote-link'),
+  baseUrl: card.querySelector('.quote-link').href
+}));
+function updateBundle() {
+  for (const {price, link, baseUrl} of planCards) {
+    const total = Number(price.dataset.monthly) + (bundle.checked ? 25000 : 0);
+    price.textContent = '$' + pesos.format(total);
+    const url = new URL(baseUrl);
+    if (bundle.checked) url.searchParams.set('text', url.searchParams.get('text') + ' Incluí el adicional HITO AI para WhatsApp.');
+    link.href = url.href;
+    price.nextElementSibling.textContent = bundle.checked ? 'ARS por mes con HITO AI' : 'ARS por mes';
   }
 }
-for (const button of comparisonButtons) {
-  button.addEventListener('click', () => selectMode(button.dataset.mode));
-}
-selectMode('sin');
-
+bundle.addEventListener('change', updateBundle);
+updateBundle();
 const calculator = document.querySelector('.calc');
 const formatter = new Intl.NumberFormat('es-AR', {maximumFractionDigits: 1});
 function updateEstimate() {
-  const [queries, minutes, percent] = Array.from(calculator.querySelectorAll('input'), input => {
+  const [queries, minutes] = Array.from(calculator.querySelectorAll('input'), input => {
     document.getElementById(input.id + '-valor').value = input.value;
     return Number(input.value);
   });
   const hours = queries * minutes * 26 / 60;
   document.getElementById('total').textContent = formatter.format(hours) + ' h';
-  document.getElementById('saved').textContent = formatter.format(hours * percent / 100) + ' h';
+  document.getElementById('saved').textContent = formatter.format(hours * 0.8) + ' h';
 }
 calculator.addEventListener('input', updateEstimate);
 updateEstimate();
@@ -75,5 +97,5 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       }
     }
   });
-  for (const item of document.querySelectorAll('.ticket, .orbit, .statement, .chat, .audience article, .plans article')) observer.observe(item);
+  for (const item of document.querySelectorAll('.signal, .eco-evidence, .ai-proof, .audience article, .plans article')) observer.observe(item);
 }
