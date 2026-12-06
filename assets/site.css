@@ -860,6 +860,35 @@ figcaption {
   margin:22px 0 12px;
 }
 
+.closing .founder-note {
+  max-width:64ch;
+  margin-top:clamp(32px,5vw,64px);
+  padding-top:28px;
+  border-top:1px solid var(--line);
+  text-align:left;
+}
+
+.founder-note h3 {
+  color:var(--blue);
+}
+
+.founder-signature {
+  display:grid;
+  justify-items:start;
+  gap:3px;
+  margin-top:24px;
+}
+
+.founder-signature span,.founder-signature a {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.founder-signature a {
+  margin-top:6px;
+  text-underline-offset:3px;
+}
+
 .closing small {
   color:var(--muted);
 }
