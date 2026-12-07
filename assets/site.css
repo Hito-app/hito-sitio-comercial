@@ -772,6 +772,36 @@ figcaption {
   font-size:14px;
 }
 
+.annual-label {
+  font-weight:650;
+}
+
+.annual-prices {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:2px 8px;
+  margin:4px 0 6px;
+}
+
+.annual-prices s {
+  color:var(--muted);
+}
+
+.annual-prices strong {
+  color:var(--blue);
+  font-size:1.2em;
+}
+
+.annual-bonus {
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:5px;
+  background:#e7e3ff;
+  color:#272052;
+  font-weight:750;
+}
+
 .plans ul {
   margin:0;
   padding:17px 0 0 18px;
