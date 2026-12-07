@@ -45,7 +45,7 @@ export default {
         phone.length > 32 || !/^\+?[0-9 ()-]+$/.test(phone) ||
         !/^\d{8,15}$/.test(phone.replace(/\D/g, ''))) return reply(false, 400);
 
-    const selection = plan + (offer.ai ? ' + WhatsApp AI' : '') + (offer.annual ? ' anual' : ' mensual');
+    const selection = plan + (offer.ai ? ' + WhatsApp AI' : '') + ' mensual';
     try {
       await env.CONTACT_EMAIL.send({
         to: recipient,

@@ -60,34 +60,19 @@ for (const trigger of document.querySelectorAll('.plan-start')) {
     fallback.hidden = true;
     options.replaceChildren();
 
-    for (const period of ['mensual', 'anual']) {
-      const group = document.createElement('fieldset');
-      group.className = 'checkout-period';
-      const heading = document.createElement('legend');
-      heading.textContent = period === 'anual' ? 'Anual con descuento' : 'Mensual';
-      group.append(heading);
-
-      for (const option of [period, period + '-ai']) {
-        const {annual, ai, amount, bonusMonths} = offerFor(activePlan, option);
-        const button = document.createElement('button');
-        button.type = 'submit';
-        button.name = 'option';
-        button.value = option;
-        button.className = 'checkout-offer';
-        const label = document.createElement('strong');
-        label.textContent = activePlan + (ai ? ' + WhatsApp AI' : '');
-        const price = document.createElement('span');
-        price.textContent = money(amount) + (annual ? ' por año' : ' por mes');
-        button.append(label, price);
-        if (bonusMonths) {
-          const discount = document.createElement('span');
-          discount.className = 'checkout-discount';
-          discount.textContent = bonusMonths + ' meses bonificados';
-          button.append(discount);
-        }
-        group.append(button);
-      }
-      options.append(group);
+    for (const option of ['mensual', 'mensual-ai']) {
+      const {ai, amount} = offerFor(activePlan, option);
+      const button = document.createElement('button');
+      button.type = 'submit';
+      button.name = 'option';
+      button.value = option;
+      button.className = 'checkout-offer';
+      const label = document.createElement('strong');
+      label.textContent = activePlan + (ai ? ' + WhatsApp AI' : '');
+      const price = document.createElement('span');
+      price.textContent = money(amount) + ' por mes';
+      button.append(label, price);
+      options.append(button);
     }
     checkout.showModal();
   });

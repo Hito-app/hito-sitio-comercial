@@ -767,39 +767,19 @@ figcaption {
   color:var(--blue);
 }
 
-.annual {
+.daily-price {
   margin:10px 0 18px;
   font-size:14px;
-}
-
-.annual-label {
-  font-weight:650;
-}
-
-.annual-prices {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:baseline;
-  gap:2px 8px;
-  margin:4px 0 6px;
-}
-
-.annual-prices s {
-  color:var(--muted);
-}
-
-.annual-prices strong {
-  color:var(--blue);
-  font-size:1.2em;
-}
-
-.annual-bonus {
-  display:inline-block;
-  padding:3px 8px;
+  align-self:flex-start;
+  padding:5px 10px;
   border-radius:5px;
   background:#e7e3ff;
   color:#272052;
-  font-weight:750;
+}
+
+.daily-price strong {
+  color:var(--blue);
+  font-size:1.15em;
 }
 
 .plans ul {
@@ -1311,9 +1291,6 @@ figcaption {
   .pillars dd {margin:0}
 }
 .checkout-branches {font-size:14px;margin-top:12px}
-.checkout-period {min-width:0;border:0;margin:0;padding:0;display:grid;gap:8px;align-content:start}
-.checkout-period legend {font-size:16px;font-weight:750;margin-bottom:8px;padding:0}
-.checkout-discount {width:fit-content;background:#ddd9ff;color:#272052;border-radius:5px;padding:2px 6px;font-weight:750}
 @media(max-width:420px) {
   .checkout-options {grid-template-columns:1fr}
 }

@@ -18,6 +18,6 @@ El formulario envía los datos al Worker de Cloudflare por `POST /api/contrataci
 
 Antes de publicar, comprobar que el nombre del Worker en el panel sea `hito-sitio-comercial` y que su comando de despliegue lea `wrangler.jsonc` (por ejemplo, `npx wrangler deploy` sin un override de assets). Configurar Email Sending para `alta.hito.tech` en Cloudflare y verificar `bicicleteriah@gmail.com` como destinatario si el plan lo exige. El remitente configurado es `contrataciones@alta.hito.tech`. No se necesita guardar contraseñas de Gmail ni claves en el repositorio.
 
-El catálogo en `assets/offers.mjs` define los enlaces y los importes. Para el anual se cobran 10 meses, excepto PRO con WhatsApp AI, que se calcula sobre 9 meses. Si se modifica un precio, actualizar también el importe inicial del HTML y el enlace correspondiente de Mercado Pago.
+El catálogo en `assets/offers.mjs` define los enlaces y los importes mensuales. Si se modifica un precio, actualizar también el importe del HTML, su equivalente diario (importe mensual dividido por 30 y redondeado al peso) y el enlace correspondiente de Mercado Pago.
 
 Para revisar la interfaz localmente, serví la carpeta por HTTP, por ejemplo con `python -m http.server 8000`. Para simular el Worker y el envío de correo, usá `npx wrangler dev`. Antes de habilitar producción, verificá una solicitud de prueba en la bandeja de entrada y comprobá la pantalla de Mercado Pago sin efectuar un pago.
