@@ -1189,11 +1189,8 @@ figcaption {
 .ecosystem-shots {display:grid;gap:16px}
 .ecosystem-shots figcaption {color:#e5e4f8}
 .ecosystem-mobile {grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,420px);margin-inline:auto}
-.ecosystem-chat {background:#f4f2ff;color:#242043;border-radius:14px;padding:18px}
-.ecosystem-chat figcaption {margin:0 0 12px;color:#534d72}
-.ecosystem-chat p {padding:10px 12px;margin:8px 0;background:white;border-radius:8px}
-.ecosystem-chat p:last-child {background:#dee9fc}
-.ecosystem-chat b {display:block}
+.ecosystem-summary {grid-template-columns:minmax(0,1fr)}
+.ecosystem-summary div {max-width:70ch}
 .ecosystem-link {display:inline-block;margin-top:12px;color:white;text-underline-offset:3px}
 .ai h2 em {color:#bdb7ff}.ai-detail {color:#dfdceb;margin-top:18px;max-width:51ch}
 .ai-proof {border-left:1px solid #635d87;padding-left:clamp(20px,5vw,64px)}
@@ -1271,7 +1268,17 @@ figcaption {
 .checkout-offer span {font-size:14px}
 @media(max-width:720px) {
   .flow-steps {grid-template-columns:1fr}
-  .pillars dl {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pillars dl {grid-template-columns:1fr;gap:0}
+  .pillars dl>div {
+    display:grid;
+    grid-template-columns:minmax(105px,0.5fr) minmax(0,1fr);
+    align-items:baseline;
+    gap:14px;
+    border-top:1px solid var(--line);
+    padding-block:14px;
+  }
+  .pillars dl>div:last-child {border-bottom:1px solid var(--line)}
+  .pillars dd {margin:0}
 }
 .checkout-branches {font-size:14px;margin-top:12px}
 .checkout-period {min-width:0;border:0;margin:0;padding:0;display:grid;gap:8px;align-content:start}
