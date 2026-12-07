@@ -178,5 +178,5 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       }
     }
   });
-  for (const item of document.querySelectorAll('.repair-note, .shared-views, .ai-proof, .audience article, .plans article')) observer.observe(item);
+  for (const item of document.querySelectorAll('.repair-note, .ecosystem-feature, .ai-proof, .audience article, .plans article')) observer.observe(item);
 }

@@ -1163,7 +1163,7 @@ figcaption {
 /* The shop, the shared repair history and the customer notification. */
 .downloads {font-size:12px;text-align:center;color:var(--muted);margin-top:10px}
 .downloads a {margin-left:4px;text-underline-offset:3px}
-.repair-story,.shared-order {
+.repair-story {
   display:grid;
   grid-template-columns:1fr 1fr;
   align-items:center;
@@ -1174,12 +1174,27 @@ figcaption {
   padding:6px 0 6px clamp(18px,3vw,40px);
 }
 .repair-note p,.band .lead+p {margin-top:14px}
-.shared-order h2 em {color:#ccc9ff}
-.shared-views {margin:0}
-.shared-views>div {border-top:1px solid #8581cb;padding:17px 0}
-.shared-views dt {color:#d8d5ff;font-size:13px}
-.shared-views dd {font-size:clamp(20px,2vw,27px);font-weight:650;line-height:1.2;margin-top:6px}
-.shared-views dd p {font-size:16px;font-weight:400;color:#e5e4f8;margin-top:6px}
+.ecosystem-content h2 em {color:#ccc9ff}
+.ecosystem-feature {
+  display:grid;
+  grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+  align-items:center;
+  gap:clamp(18px,5vw,64px);
+  border-top:1px solid #8581cb;
+  margin-top:clamp(26px,5vw,60px);
+  padding-top:clamp(24px,4vw,44px);
+  scroll-margin-top:7rem;
+}
+.ecosystem-feature div > p:not(.kicker) {color:#e5e4f8;margin-top:10px}
+.ecosystem-shots {display:grid;gap:16px}
+.ecosystem-shots figcaption {color:#e5e4f8}
+.ecosystem-mobile {grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,420px);margin-inline:auto}
+.ecosystem-chat {background:#f4f2ff;color:#242043;border-radius:14px;padding:18px}
+.ecosystem-chat figcaption {margin:0 0 12px;color:#534d72}
+.ecosystem-chat p {padding:10px 12px;margin:8px 0;background:white;border-radius:8px}
+.ecosystem-chat p:last-child {background:#dee9fc}
+.ecosystem-chat b {display:block}
+.ecosystem-link {display:inline-block;margin-top:12px;color:white;text-underline-offset:3px}
 .ai h2 em {color:#bdb7ff}.ai-detail {color:#dfdceb;margin-top:18px;max-width:51ch}
 .ai-proof {border-left:1px solid #635d87;padding-left:clamp(20px,5vw,64px)}
 .ai-proof strong {display:block;font-size:clamp(84px,11vw,160px);font-weight:700;letter-spacing:-.085em;line-height:1;color:#d4ceff}
@@ -1188,7 +1203,7 @@ figcaption {
 .audience-photo {display:block;width:100%;height:auto;aspect-ratio:1.9;object-fit:cover;margin-bottom:20px}
 .plans ul {flex:1}.quote-link {margin-top:22px;text-align:center}
 @media(max-width:760px){
-.repair-story,.shared-order {grid-template-columns:1fr}.ai-proof {margin-top:6px}
+.repair-story,.ecosystem-feature {grid-template-columns:1fr}.ai-proof {margin-top:6px}
 }
 
 .plans ul {list-style:none;padding-left:0}
@@ -1258,8 +1273,6 @@ figcaption {
   .flow-steps {grid-template-columns:1fr}
   .pillars dl {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.shared-views a {color:#fff;text-underline-offset:3px}
-.shared-views > div {scroll-margin-top:7rem}
 .checkout-branches {font-size:14px;margin-top:12px}
 .checkout-period {min-width:0;border:0;margin:0;padding:0;display:grid;gap:8px;align-content:start}
 .checkout-period legend {font-size:16px;font-weight:750;margin-bottom:8px;padding:0}
