@@ -1199,3 +1199,67 @@ figcaption {
 .plans ul {list-style:none;padding-left:0}
 .plans li {position:relative;padding-left:25px}
 .plans li::before {content:"✓";position:absolute;left:0;top:0;color:#177442;font-weight:800}
+
+/* Shared workshop diagram and the five product benefits. */
+.hero-art-label {
+  position:absolute;
+  z-index:1;
+  top:4%;
+  left:5%;
+  max-width:90%;
+  padding:5px 10px;
+  border:1px solid #c6c3e5;
+  border-radius:6px;
+  background:#f8f7ff;
+  color:var(--blue);
+  font-size:clamp(11px,1.2vw,16px);
+  font-weight:650;
+}
+.hero-art-label span {margin-inline:4px;color:var(--red)}
+.flow-section {background:#eeedf7}
+.flow-steps {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:clamp(16px,4vw,60px);margin-top:28px}
+.flow-before,.flow-after {border-radius:20px;padding:clamp(16px,3vw,34px)}
+.flow-before {background:var(--paper);border:1px solid var(--line);display:grid;align-content:center}
+.flow-before ul,.flow-roles {list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.flow-before ul {grid-template-columns:1fr 1fr;margin-top:20px}
+.flow-before li {background:white;border:1px dashed #aaa9c2;border-radius:5px;padding:10px;font-size:14px;color:var(--muted)}
+.flow-before li:nth-child(odd) {transform:rotate(-3deg)}
+.flow-before li:nth-child(even) {transform:rotate(3deg)}
+.flow-after {background:#19183b;color:white;text-align:center}
+.flow-after span {display:block;color:#e5e4f8;font-size:13px;margin-top:3px}
+.flow-client b {font-size:22px}
+.flow-client::after,.flow-seal::after {content:"";display:block;width:2px;height:15px;background:#bab2ff;margin:6px auto}
+.flow-seal {display:grid;justify-items:center;width:fit-content;margin:0 auto}
+.flow-seal img {object-fit:contain;background:white;border-radius:50%;padding:4px;outline:1px solid #bab2ff;outline-offset:4px}
+.flow-seal b {font-size:25px;letter-spacing:.15em;margin-top:7px}
+.flow-connected .flow-seal img {outline-color:white;box-shadow:0 0 12px #b2a9ff}
+.flow-roles {grid-template-columns:repeat(3,minmax(0,1fr))}
+.flow-roles li {background:#302d56;border-radius:10px;padding:9px 5px}
+.flow-message {font-size:clamp(17px,2vw,23px);max-width:76ch;margin:22px auto 0}
+.flow-message strong {display:block;margin-top:8px}
+.pillars dl {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:23px 0 0}
+.pillars dl>div {border-top:2px solid var(--blue);padding-top:13px}
+.pillars dt {font-size:clamp(18px,2vw,24px);font-weight:750}
+.pillars dd {color:var(--muted);margin-top:6px}
+.founder-photo {display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 58%;border-radius:16px;margin-top:18px}
+
+.plan-start {display:none;border:0;margin-top:20px}
+.enhanced .plan-start {display:inline-flex;justify-content:center}
+.plans .quote-link {display:block;text-align:center;margin-top:10px}
+.checkout {width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,32px);color:var(--ink);background:var(--paper)}
+.checkout::backdrop {background:#11112bbf}
+.checkout h2 {font-size:clamp(25px,4vw,40px);padding-right:40px;margin-bottom:8px}
+.checkout-close {position:absolute;right:14px;top:14px;font:inherit;font-size:22px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:white;cursor:pointer}
+.checkout-fields,.checkout-options {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.checkout-fields label:last-child {grid-column:1/-1}
+.checkout-fields label {font-size:14px;font-weight:650}
+.checkout-fields input {width:100%;padding:10px;border:1px solid #8b8aa9;border-radius:8px;margin-top:4px;font:inherit;background:white}
+.checkout-consent,.checkout-status,.checkout-fallback {font-size:14px;margin-top:12px}
+.checkout-offer {display:grid;gap:4px;align-content:center;text-align:left;border:1px solid #9591c0;border-radius:10px;background:#eeedf9;color:var(--ink);padding:10px;cursor:pointer;font:inherit}
+.checkout-offer:hover {background:#e1def8}
+.checkout-offer:disabled {opacity:.55;cursor:wait}
+.checkout-offer span {font-size:14px}
+@media(max-width:720px) {
+  .flow-steps {grid-template-columns:1fr}
+  .pillars dl {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

@@ -7,7 +7,7 @@
 <title>HITO.tech | Tu bicicletería, del turno a la entrega</title>
 <meta name="description" content="Organizá tu taller, conectá a tus clientes y seguí cada reparación. Conocé la plataforma HITO, sus planes en pesos y el asistente opcional para WhatsApp.">
 <link rel="icon" href="assets/marca-hito.webp">
-<link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/site.css"><script type="module" src="assets/site.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
@@ -21,16 +21,16 @@
 <section id="inicio" class="hero wrap">
 <div>
 <p class="kicker">Tecnología diseñada para bicicleterías</p>
-<h1>Hacé crecer tu bicicletería.<br><em>No tus problemas.</em>
+<h1>Tu taller, <em>a la vista</em> desde donde estés.
 </h1>
-<p class="lead">¿Qué pasa en tu bicicletería cuando vos no estás? Mirá qué trabajos avanzan, qué bicis están listas y dónde queda capacidad. Tu equipo registra el trabajo una vez y tu cliente se entera al momento.</p>
+<p class="lead">Seguí el trabajo de tus mecánicos, consultá la capacidad del taller y conocé qué repuestos usás. Con HITO, tu equipo trabaja con la misma información y vos podés decidir desde cualquier lugar.</p>
 <div class="actions"><a class="cta" href="#metodo">Descubrí cómo funciona ↓</a><a class="textlink" href="#planes">Ver planes y precios</a>
 </div>
 </div>
 <figure class="hero-figure">
 <div class="hero-art">
-<div class="track" aria-hidden="true">
-</div>
+<div class="track" aria-hidden="true"></div>
+<p class="hero-art-label">Tu equipo registra <span aria-hidden="true">→</span> Tu cliente se informa</p>
 <div class="laptop"><button type="button" class="image-preview " aria-label="Ampliar imagen. Panel web del taller"><img src="assets/servicio-web.webp" alt="Panel web del taller" ><span aria-hidden="true">↗</span></button>
 </div>
 <div class="phone"><button type="button" class="image-preview " aria-label="Ampliar imagen. Taller en HITO App"><img src="assets/app-taller.jpg" alt="Taller en HITO App" ><span aria-hidden="true">↗</span></button>
@@ -41,7 +41,29 @@
 <p class="downloads">App para ciclistas <a href="https://apps.apple.com/ar/app/hito/id6760130926">App Store</a><span aria-hidden="true"> / </span><a href="https://play.google.com/store/apps/details?id=com.hito.client">Google Play</a></p>
 </figure>
 </section>
-<section id="metodo" class="section wrap repair-story">
+<section id="metodo" class="flow-section"><div class="wrap section">
+  <h2>Todo el taller en <em>una misma orden.</em></h2>
+  <div class="flow-steps">
+    <div class="flow-before"><h3>Antes, la información quedaba repartida</h3><ul><li>Cuaderno de turnos</li><li>Papeles del taller</li><li>Chats y llamadas</li><li>Planilla de repuestos</li></ul></div>
+    <div class="flow-after">
+      <div class="flow-client"><b>Tu cliente</b><span>Pide turno, consulta su bici y recibe avisos</span></div>
+      <div class="flow-seal"><img src="assets/marca-hito.webp" alt="" width="40" height="40"><b>HITO</b><span>Una única fuente de información</span></div>
+      <ul class="flow-roles"><li><b>Mecánica</b><span>Repara y registra</span></li><li><b>Mostrador</b><span>Atiende con el historial</span></li><li><b>Dirección</b><span>Supervisa y decide</span></li></ul>
+    </div>
+  </div>
+  <p class="flow-message">Cuando tu cliente puede consultar el estado de su bicicleta desde el celular, mantener la información al día se convierte en parte del servicio. <strong>Tu equipo trabaja de manera organizada. Tu cliente está informado. Vos tenés el control.</strong></p>
+</div></section>
+<section class="wrap section pillars" aria-labelledby="pillars-title">
+  <h2 id="pillars-title">Qué cambia en tu bicicletería.</h2>
+  <dl>
+    <div><dt>Tiempo</dt><dd>Dejá de hacer tareas que pueden resolverse solas.</dd></div>
+    <div><dt>Control</dt><dd>Sabé qué pasa en tu taller desde cualquier lugar.</dd></div>
+    <div><dt>Información</dt><dd>El historial y los datos quedan en tu bicicletería.</dd></div>
+    <div><dt>Autonomía</dt><dd>Tu equipo y tus clientes pueden resolver consultas sin depender siempre de vos.</dd></div>
+    <div><dt>Crecimiento</dt><dd>Si decidís ampliar tu capacidad, hacelo con datos del taller.</dd></div>
+  </dl>
+</section>
+<section class="section wrap repair-story">
   <div>
     <p class="kicker">Del taller al celular</p>
     <h2>Tu cliente espera novedades. <em>Eso mueve al taller.</em></h2>
@@ -121,54 +143,57 @@
 <section class="wrap section" id="planes">
 <p class="kicker">Planes y precios</p>
 <h2>Elegí cómo empezar.</h2>
-<p class="lead">Precios en pesos argentinos. Pagá por mes con Mercado Pago o contratá un año al precio de once meses.</p>
+<p class="lead">Precios en pesos argentinos. Pagá por mes o por año con Mercado Pago. La contratación anual incluye dos meses bonificados y PRO con WhatsApp AI incluye tres.</p>
 
 <div class="plans">
 <article>
 <p class="kicker">HITO ONE</p>
 <h3>Para quien recibe, repara y entrega.</h3>
 <p class="price" data-monthly="59900">$59.900</p><small>ARS por mes</small>
-<p class="annual">Licencia anual · $658.900 ARS por año</p>
+<p class="annual">Licencia anual · $599.000 ARS por año</p>
 <ul>
 <li>Una cuenta para gestionar el taller.</li>
 <li>Agenda, reparaciones, repuestos e historial.</li>
 <li>App para clientes e ingreso por QR.</li>
 </ul>
-<a class="cta quote-link" data-plan="ONE" href="https://wa.me/5491172726795?text=Hola%20Augusto%2C%20quiero%20una%20cotizaci%C3%B3n%20de%20HITO%20ONE.%20Trabajo%20por%20mi%20cuenta%20y%20quiero%20organizar%20turnos%20y%20reparaciones.">Cotizar ONE por WhatsApp</a>
+<button class="cta plan-start" type="button" data-plan="ONE">Empezá con ONE</button>
+<a class="quote-link textlink" href="https://wa.me/5491172726795?text=Hola%20Augusto%2C%20quiero%20una%20cotizaci%C3%B3n%20de%20HITO%20ONE.%20Trabajo%20por%20mi%20cuenta%20y%20quiero%20organizar%20turnos%20y%20reparaciones.">Consultar por WhatsApp</a>
 </article>
 <article>
 <p class="kicker">HITO TEAM</p>
 <h3>Para coordinar mostrador y mecánica.</h3>
 <p class="price" data-monthly="99900">$99.900</p><small>ARS por mes</small>
-<p class="annual">Licencia anual · $1.098.900 ARS por año</p>
+<p class="annual">Licencia anual · $999.000 ARS por año</p>
 <ul>
 <li>Todo lo de ONE.</li>
 <li>Accesos diferenciados para administración y taller.</li>
 <li>Varias personas trabajan sobre la misma orden.</li>
 </ul>
-<a class="cta quote-link" data-plan="TEAM" href="https://wa.me/5491172726795?text=Hola%20Augusto%2C%20quiero%20una%20cotizaci%C3%B3n%20de%20HITO%20TEAM.%20Quiero%20conectar%20el%20mostrador%20y%20el%20taller%20de%20mi%20bicicleter%C3%ADa.">Cotizar TEAM por WhatsApp</a>
+<button class="cta plan-start" type="button" data-plan="TEAM">Empezá con TEAM</button>
+<a class="quote-link textlink" href="https://wa.me/5491172726795?text=Hola%20Augusto%2C%20quiero%20una%20cotizaci%C3%B3n%20de%20HITO%20TEAM.%20Quiero%20conectar%20el%20mostrador%20y%20el%20taller%20de%20mi%20bicicleter%C3%ADa.">Consultar por WhatsApp</a>
 </article>
 <article>
 <p class="kicker">HITO PRO</p>
 <h3>Para decidir con los números del taller.</h3>
 <p class="price" data-monthly="189900">$189.900</p><small>ARS por mes</small>
-<p class="annual">Licencia anual · $2.088.900 ARS por año</p>
+<p class="annual">Licencia anual · $1.899.000 ARS por año</p>
 <ul>
 <li>Todo lo de TEAM.</li>
 <li>Tablero gerencial con indicadores por período.</li>
 <li>Ingresos y repuestos utilizados en reparaciones.</li>
 </ul>
-<a class="cta quote-link" data-plan="PRO" href="https://wa.me/5491172726795?text=Hola%20Augusto%2C%20quiero%20una%20cotizaci%C3%B3n%20de%20HITO%20PRO.%20Quiero%20analizar%20los%20ingresos%20y%20el%20consumo%20de%20repuestos%20de%20mi%20taller.">Cotizar PRO por WhatsApp</a>
+<button class="cta plan-start" type="button" data-plan="PRO">Empezá con PRO</button>
+<a class="quote-link textlink" href="https://wa.me/5491172726795?text=Hola%20Augusto%2C%20quiero%20una%20cotizaci%C3%B3n%20de%20HITO%20PRO.%20Quiero%20analizar%20los%20ingresos%20y%20el%20consumo%20de%20repuestos%20de%20mi%20taller.">Consultar por WhatsApp</a>
 </article>
 </div>
 
-<div class="ai-choice"><div><span class="ai-wordmark">HITO AI</span><h3>Sumá atención por WhatsApp a tu plan.</h3><p>Tu propio asistente, con el tono de tu bicicletería, por <b>$25.000 ARS adicionales al mes</b> o <b>$275.000 ARS al año.</b></p></div><label class="bundle-control"><input id="include-ai" type="checkbox"> Incluir HITO AI en mi cotización</label></div>
+<div class="ai-choice"><div><span class="ai-wordmark">HITO AI</span><h3>Sumá atención por WhatsApp a tu plan.</h3><p>Tu propio asistente, con el tono de tu bicicletería, por <b>$25.000 ARS adicionales al mes</b>.</p></div><label class="bundle-control"><input id="include-ai" type="checkbox"> Ver precios con WhatsApp AI</label></div>
 <h3 class="start">Empezar es mucho más fácil de lo que pensás.</h3>
 <ol class="steps">
 <li><b>Registramos tu bicicletería</b>Cargamos los datos de tu comercio.</li>
 <li><b>Configuramos el taller</b>Definimos usuarios y agenda, y capacitamos a tu equipo para usar HITO en el taller.</li>
-<li><b>Vinculás a tus clientes</b>Usan tu QR o código de bicicletería.</li>
-<li><b>Recibís la primera bici</b>Ya podés abrir una orden en HITO.</li>
+<li><b>Recibís tus primeras bicis</b>Empezás a registrar ingresos, trabajos y repuestos en HITO.</li>
+<li><b>Aprovechás la información del taller</b>Seguís el trabajo a distancia y organizás la capacidad con lo que ya quedó registrado.</li>
 </ol>
 </section>
 <section class="band">
@@ -212,10 +237,11 @@
 <article class="founder-note" aria-labelledby="founder-title">
   <p class="kicker">Sobre el fundador de HITO.tech</p>
   <h3 id="founder-title">Augusto Itrat Herrera</h3>
+  <img class="founder-photo" src="assets/augusto-itrat.jpg" alt="Augusto Itrat Herrera en un centro de control industrial" loading="lazy" width="900" height="675">
   <p><strong>Ingeniero industrial y magíster en Management, Analytics and Artificial Intelligence por la Universidad Torcuato Di Tella.</strong></p>
-  <p>Me crié en Bicicletería HITO, la empresa de mi familia. Mi padre la fundó en 1996 en General Pico, La Pampa, y desde sus dos sucursales atendemos a ciclistas de toda la región. Mientras estudiaba Ingeniería Industrial, también reparaba bicicletas a domicilio, con un promedio de 80 trabajos por mes.</p>
+  <p>Me crié en Bicicletería HITO, la empresa de mi familia. Mi padre la fundó en 1996 en General Pico, La Pampa. Llegó a tener dos sucursales y hoy sigue atendiendo a ciclistas de la región desde un solo local. Mientras estudiaba Ingeniería Industrial, también reparaba bicicletas a domicilio, con un promedio de 80 trabajos por mes.</p>
   <p>Hoy soy <strong>Country Manager de RTS Group en Argentina</strong>, donde trabajo en proyectos de aplicaciones y analítica avanzada para plantas industriales. Esa experiencia también influye en cómo pienso la gestión de una bicicletería: para decidir bien, la información tiene que llegar a quien la necesita mientras todavía puede actuar.</p>
-  <p>Fundé <strong>HITO.tech</strong> porque creo que el cambio tecnológico está elevando lo que los clientes esperan de una bicicletería. Hoy esperan poder consultar desde el celular, enterarse a tiempo si cambia una reparación y recibir una respuesta igual de precisa sin importar quién los atienda. Para mí, dar ese paso es decisivo para competir: ayuda a que el cliente vuelva y le da al dueño la información que necesita para delegar, invertir y crecer sin perder la cercanía que distingue a su comercio.</p>
+  <p>Fundé <strong>HITO.tech</strong> para que las bicicleterías puedan tomar mejores decisiones con la información que ya generan todos los días. Las grandes empresas muestran un camino que también veo para nuestro rubro. Cuando el cliente puede consultar desde el celular, esa expectativa lleva al comercio a registrar mejor el trabajo y compartir la información entre taller y mostrador. Para mí, ahí está la oportunidad. Podés seguir el taller desde cualquier lugar, organizar la capacidad, decidir qué repuestos comprar y, si querés crecer, hacerlo con datos y con la cercanía que distingue a tu bicicletería.</p>
   <div class="founder-signature">
     <a href="https://www.linkedin.com/in/augusto-itrat/">Ver perfil en LinkedIn ↗</a>
   </div>
@@ -226,6 +252,22 @@
 <div class="wrap"><a class="brand" href="#inicio">HITO<span>.tech</span></a><b>ARGENTINA</b>
 </div>
 </footer>
+<dialog class="checkout" aria-labelledby="checkout-title">
+  <button type="button" class="checkout-close" aria-label="Cerrar contratación">×</button>
+  <h2 id="checkout-title">Empezá con <span></span></h2>
+  <p>Dejanos tus datos y te contactamos en las próximas horas.</p>
+  <form id="checkout-form">
+    <div class="checkout-fields">
+      <label>Nombre<input name="firstName" autocomplete="given-name" maxlength="80" required></label>
+      <label>Apellido<input name="lastName" autocomplete="family-name" maxlength="80" required></label>
+      <label>Teléfono<input name="phone" type="tel" autocomplete="tel" maxlength="32" required></label>
+    </div>
+    <p class="checkout-consent">Al elegir una opción, enviás tus datos a HITO para gestionar esta contratación. El pago se realiza en Mercado Pago.</p>
+    <div class="checkout-options"></div>
+    <p class="checkout-status" role="status"></p>
+  </form>
+  <p class="checkout-fallback" hidden><a class="textlink" href="https://wa.me/5491172726795">Contactanos por WhatsApp</a></p>
+</dialog>
 <dialog class="viewer" aria-labelledby="image-title">
 <div class="viewer-bar">
 <h2 id="image-title">
