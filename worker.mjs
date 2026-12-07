@@ -36,11 +36,12 @@ export default {
       return reply(false, 400);
     }
 
-    const {firstName, lastName, phone, plan, option} = data ?? {};
+    const {firstName, lastName, phone, branches, plan, option} = data ?? {};
     const validName = value => typeof value === 'string' && value.trim().length > 0 &&
       value.length <= 80 && !/[\x00-\x1f\x7f]/.test(value);
     const offer = typeof plan === 'string' && typeof option === 'string' && offerFor(plan, option);
-    if (!offer || !validName(firstName) || !validName(lastName) || typeof phone !== 'string' ||
+    if (!offer || !Number.isSafeInteger(branches) || branches < 1 ||
+        !validName(firstName) || !validName(lastName) || typeof phone !== 'string' ||
         phone.length > 32 || !/^\+?[0-9 ()-]+$/.test(phone) ||
         !/^\d{8,15}$/.test(phone.replace(/\D/g, ''))) return reply(false, 400);
 
@@ -54,8 +55,11 @@ export default {
           'Nombre: ' + firstName.trim(),
           'Apellido: ' + lastName.trim(),
           'Teléfono: ' + phone.trim(),
+          'Cantidad de sucursales: ' + branches,
           'Plan: ' + selection,
-          'Importe: ARS ' + offer.amount,
+          'Importe por una sucursal: ARS ' + offer.amount,
+          ...(branches > 1 ? ['Enviar un enlace aparte para las demás sucursales.'] : []),
+          ...(branches > 2 ? ['Aplicar 30% de descuento desde la tercera sucursal.'] : []),
           '',
           'El cliente eligió continuar a Mercado Pago. La solicitud no confirma el pago.'
         ].join('\n')

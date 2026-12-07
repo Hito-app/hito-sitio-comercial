@@ -40,6 +40,7 @@ export function offerFor(plan, option) {
   return {
     annual,
     ai,
+    bonusMonths: annual ? 12 - billedMonths : 0,
     amount: (entry.monthly + (ai ? aiMonthly : 0)) * billedMonths,
     url: 'https://mpago.la/' + entry.links[option]
   };

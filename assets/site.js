@@ -40,24 +40,8 @@ import {offerFor} from './offers.mjs';
   });
 })();
 
-const bundle = document.getElementById('include-ai');
 const pesos = new Intl.NumberFormat('es-AR');
 const money = amount => '$' + pesos.format(amount) + ' ARS';
-const cards = document.querySelectorAll('.plans article');
-
-function updateBundle() {
-  for (const card of cards) {
-    const {plan} = card.querySelector('.plan-start').dataset;
-    const suffix = bundle.checked ? '-ai' : '';
-    const monthly = offerFor(plan, 'mensual' + suffix);
-    const annual = offerFor(plan, 'anual' + suffix);
-    card.querySelector('.price').textContent = '$' + pesos.format(monthly.amount);
-    card.querySelector('.price + small').textContent = monthly.ai ? 'ARS por mes con WhatsApp AI' : 'ARS por mes';
-    card.querySelector('.annual').textContent = 'Licencia anual · ' + money(annual.amount) + ' por año';
-  }
-}
-bundle.addEventListener('change', updateBundle);
-updateBundle();
 
 const checkout = document.querySelector('.checkout');
 const form = document.getElementById('checkout-form');
@@ -76,19 +60,34 @@ for (const trigger of document.querySelectorAll('.plan-start')) {
     fallback.hidden = true;
     options.replaceChildren();
 
-    for (const option of ['mensual', 'mensual-ai', 'anual', 'anual-ai']) {
-      const {annual, ai, amount} = offerFor(activePlan, option);
-      const button = document.createElement('button');
-      button.type = 'submit';
-      button.name = 'option';
-      button.value = option;
-      button.className = 'checkout-offer';
-      const label = document.createElement('strong');
-      label.textContent = 'Contratá ' + activePlan + (ai ? ' + WhatsApp AI' : '');
-      const price = document.createElement('span');
-      price.textContent = money(amount) + (annual ? ' por año' : ' por mes');
-      button.append(label, price);
-      options.append(button);
+    for (const period of ['mensual', 'anual']) {
+      const group = document.createElement('fieldset');
+      group.className = 'checkout-period';
+      const heading = document.createElement('legend');
+      heading.textContent = period === 'anual' ? 'Anual con descuento' : 'Mensual';
+      group.append(heading);
+
+      for (const option of [period, period + '-ai']) {
+        const {annual, ai, amount, bonusMonths} = offerFor(activePlan, option);
+        const button = document.createElement('button');
+        button.type = 'submit';
+        button.name = 'option';
+        button.value = option;
+        button.className = 'checkout-offer';
+        const label = document.createElement('strong');
+        label.textContent = activePlan + (ai ? ' + WhatsApp AI' : '');
+        const price = document.createElement('span');
+        price.textContent = money(amount) + (annual ? ' por año' : ' por mes');
+        button.append(label, price);
+        if (bonusMonths) {
+          const discount = document.createElement('span');
+          discount.className = 'checkout-discount';
+          discount.textContent = bonusMonths + ' meses bonificados';
+          button.append(discount);
+        }
+        group.append(button);
+      }
+      options.append(group);
     }
     checkout.showModal();
   });
@@ -104,6 +103,11 @@ form.addEventListener('submit', async event => {
   const data = new FormData(form);
   const phone = data.get('phone').trim();
   const digits = phone.replace(/\D/g, '');
+  const branches = Number(data.get('branches'));
+  if (!Number.isSafeInteger(branches) || branches < 1) {
+    status.textContent = 'Ingresá una cantidad válida de sucursales.';
+    return;
+  }
   if (!data.get('firstName').trim() || !data.get('lastName').trim() ||
       !/^\+?[0-9 ()-]+$/.test(phone) || digits.length < 8 || digits.length > 15) {
     status.textContent = 'Revisá el nombre, el apellido y el número de teléfono.';
@@ -111,14 +115,15 @@ form.addEventListener('submit', async event => {
   }
 
   submitting = true;
-  for (const button of options.children) button.disabled = true;
+  const buttons = options.querySelectorAll('button');
+  for (const button of buttons) button.disabled = true;
   status.textContent = 'Guardando tus datos para continuar a Mercado Pago…';
   fallback.hidden = true;
   try {
     const response = await fetch('/api/contratacion', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({...Object.fromEntries(data), plan: activePlan, option}),
+      body: JSON.stringify({...Object.fromEntries(data), branches, plan: activePlan, option}),
       signal: AbortSignal.timeout(15000)
     });
     if (!response.ok || (await response.json()).ok !== true) throw new Error('Lead delivery failed');
@@ -129,7 +134,7 @@ form.addEventListener('submit', async event => {
     fallback.hidden = false;
   } finally {
     submitting = false;
-    for (const button of options.children) button.disabled = false;
+    for (const button of buttons) button.disabled = false;
   }
 });
 
@@ -139,13 +144,13 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     seal.animate(
-      [{transform: 'scale(1.18) rotate(-7deg)', opacity: 0.24}, {transform: 'none', opacity: 1}],
-      {duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)'}
+      [{transform: 'scale(1.16) rotate(-6deg)', opacity: 0.3}, {transform: 'none', opacity: 1}],
+      {duration: 1450, easing: 'ease-in-out'}
     );
     diagram.classList.add('flow-connected');
     observer.disconnect();
-  }, {threshold: 0.45});
-  observer.observe(diagram);
+  }, {threshold: 0.7, rootMargin: '0px 0px -12% 0px'});
+  observer.observe(seal);
 }
 
 
