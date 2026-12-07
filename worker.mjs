@@ -48,7 +48,7 @@ export default {
     try {
       await env.CONTACT_EMAIL.send({
         to: recipient,
-        from: 'contrataciones@hito.tech',
+        from: 'contrataciones@alta.hito.tech',
         subject: 'Solicitud de contratación HITO ' + selection,
         text: [
           'Nombre: ' + firstName.trim(),

@@ -16,7 +16,7 @@ Las capturas del sitio están preparadas para publicación. Usá únicamente cap
 
 El formulario envía los datos al Worker de Cloudflare por `POST /api/contratacion`. El Worker envía un correo a `bicicleteriah@gmail.com` y, si Cloudflare acepta el envío, la página deriva al enlace de Mercado Pago. El correo identifica la opción elegida, el importe y el contacto. La derivación a Mercado Pago no confirma que se haya hecho el pago.
 
-Antes de publicar, comprobar que el nombre del Worker en el panel sea `hito-sitio-comercial` y que su comando de despliegue lea `wrangler.jsonc` (por ejemplo, `npx wrangler deploy` sin un override de assets). Configurar Email Sending para `hito.tech` en Cloudflare y verificar `bicicleteriah@gmail.com` como destinatario si el plan lo exige. El remitente configurado es `contrataciones@hito.tech`. No se necesita guardar contraseñas de Gmail ni claves en el repositorio.
+Antes de publicar, comprobar que el nombre del Worker en el panel sea `hito-sitio-comercial` y que su comando de despliegue lea `wrangler.jsonc` (por ejemplo, `npx wrangler deploy` sin un override de assets). Configurar Email Sending para `alta.hito.tech` en Cloudflare y verificar `bicicleteriah@gmail.com` como destinatario si el plan lo exige. El remitente configurado es `contrataciones@alta.hito.tech`. No se necesita guardar contraseñas de Gmail ni claves en el repositorio.
 
 El catálogo en `assets/offers.mjs` define los enlaces y los importes. Para el anual se cobran 10 meses, excepto PRO con WhatsApp AI, que se calcula sobre 9 meses. Si se modifica un precio, actualizar también el importe inicial del HTML y el enlace correspondiente de Mercado Pago.
 
